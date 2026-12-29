@@ -1,0 +1,12 @@
+.git
+.gitignore
+.dockerignore
+.env
+.env.*
+*.key
+*.pem
+*-sa-key.json
+node_modules
+coverage
+index.test.js
+README.md

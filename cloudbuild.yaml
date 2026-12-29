@@ -1,0 +1,35 @@
+steps:
+  - name: node:22-bookworm
+    entrypoint: npm
+    args: ["ci"]
+
+  - name: node:22-bookworm
+    entrypoint: npm
+    args: ["test"]
+
+  - name: node:22-bookworm
+    entrypoint: npm
+    args: ["run", "check"]
+
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --tag
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPOSITORY}/${_IMAGE_NAME}:$BUILD_ID
+      - .
+
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPOSITORY}/${_IMAGE_NAME}:$BUILD_ID
+
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPOSITORY}/${_IMAGE_NAME}:$BUILD_ID
+
+substitutions:
+  _REGION: us-central1
+  _AR_REPOSITORY: project-creation
+  _IMAGE_NAME: project-creation
+
+options:
+  logging: CLOUD_LOGGING_ONLY

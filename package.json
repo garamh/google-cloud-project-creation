@@ -1,23 +1,24 @@
 {
-    "name": "Google Cloud Project Creation",
+    "name": "google-cloud-project-creation",
     "version": "1.0.0",
     "description": "Automates the creation of Google Cloud projects based on Pub/Sub account requests via Resource Manager API",
     "main": "index.js",
     "type": "module",
     "engines": {
-        "node": ">=18"
+        "node": ">=22"
     },
     "scripts": {
-        "start": "node index.js"
+        "check": "node --check index.js && node --check schemaValidation.js && node --check publish-test-message.js && node --check index.test.js",
+        "start": "functions-framework --target=getProjectRequest --signature-type=http",
+        "test": "node --test"
     },
     "license": "ISC",
     "dependencies": {
         "@google-cloud/billing": "6.3.1",
+        "@google-cloud/functions-framework": "^5.0.5",
         "@google-cloud/pubsub": "6.5.2",
         "@google-cloud/resource-manager": "7.3.1",
-        "@google-cloud/secret-manager": "8.1.1",
         "@google-cloud/service-usage": "5.3.1",
-        "jsonschema": "^1.5.0",
-        "node-fetch": "^3.3.2"
+        "jsonschema": "^1.5.0"
     }
 }
